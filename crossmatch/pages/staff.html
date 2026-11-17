@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Blood centre</title>
+<style>:root{--r:#9b1528;--k:#231a1c;--m:#6b5f61;--l:#ddd4d3}*{box-sizing:border-box}body{margin:0;font:15px/1.45 "Segoe UI",sans-serif;color:var(--k);background:#faf7f6}
+header{background:var(--k);color:#fff;padding:13px 28px;display:flex;justify-content:space-between;align-items:center;font:600 22px Bahnschrift,sans-serif}header label{font:15px "Segoe UI"}header input{font:15px "Segoe UI";padding:6px 8px;width:170px}#msg{font:600 15px "Segoe UI";color:#ffb3bc}
+main{padding:18px 28px;display:grid;gap:16px;grid-template-columns:1fr 1fr}section{background:#fff;border:1px solid var(--l);padding:14px 18px}.w{grid-column:1/-1}h2{font:600 18px Bahnschrift,sans-serif;margin:0 0 8px}table{border-collapse:collapse;width:100%}
+td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--l)}th{color:var(--m);font-weight:600}.n{text-align:right;font-variant-numeric:tabular-nums}.low{color:var(--r);font-weight:700}button{font:inherit;border:1px solid var(--k);background:#fff;padding:3px 10px;cursor:pointer}</style></head><body>
+<header><span>Blood centre</span><span id="msg" role="status"></span><label>Signed in as <input id="who" value="L. Moreau"></label></header><main>
+<section class="w"><h2>Units available for release</h2><table id="levels"></table></section>
+<section><h2>Open orders, most urgent first</h2><table id="orders"></table></section><section><h2>Laboratory worklist</h2><table id="lab"></table></section></main>
+<script>
+const $=i=>document.getElementById(i),U=["routine","urgent","emergency"];
+async function api(m,p,b){const r=await fetch(p,{method:m,body:b&&JSON.stringify(b),headers:{"Content-Type":"application/json","X-Staff":$("who").value}}),j=await r.json();if(!r.ok)throw Error(j.error);return j}
+const row=(cells,tag="td")=>{const tr=document.createElement("tr");for(const c of cells){const e=document.createElement(tag);if(c instanceof Node)e.append(c);else if(c&&c.t!==undefined){e.textContent=c.t;e.className=c.c}else e.textContent=c;tr.append(e)}return tr};
+const btn=(t,f)=>{const b=document.createElement("button");b.textContent=t;b.onclick=async()=>{try{await f();$("msg").textContent=""}catch(e){$("msg").textContent=e.message}load()};return b};
+async function part(id,fn){try{$(id).replaceChildren(...await fn())}catch(e){$(id).replaceChildren(row([e.message]))}}
+function load(){
+part("levels",async()=>{const l=(await api("GET","/levels")).levels,g=Object.keys(l.plasma);return[row(["",...g.map(x=>({t:x,c:"n"}))],"th"),...Object.entries(l).map(([p,v])=>row([p,...g.map(x=>({t:v[x].units,c:"n"+(v[x].units<5?" low":"")}))]))]});
+part("orders",async()=>[row(["No.","Hospital","Needs","Urgency","Reserved",""],"th"),...(await api("GET","/orders")).orders.map(o=>row([o.id,o.hospital,`${o.wanted} ${o.product} ${o.blood_group}`,U[o.urgency],`${o.reserved} of ${o.wanted}`,o.reserved>=o.wanted?btn("Dispatch",()=>api("POST",`/orders/${o.id}/dispatch`,{})):""]))]);
+part("lab",async()=>[row(["Donation","Collected","State"],"th"),...(await api("GET","/donations")).donations.map(d=>row([d.donation,d.collected_on,d.results?`entered by ${d.entered_by}, second person needed`:"waiting for tests"]))])}
+load();setInterval(load,3000);
+</script></body></html>
