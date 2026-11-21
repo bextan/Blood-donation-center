@@ -1,0 +1,145 @@
+{
+  "machine": {
+    "os": "Windows-11-10.0.26100-SP0",
+    "python": "3.14.3",
+    "threads": 8
+  },
+  "e1": {
+    "look_then_write": {
+      "units": 100,
+      "promised": 600,
+      "promised_twice": 529
+    },
+    "look_then_write_guard": {
+      "units": 100,
+      "promised": 88,
+      "promised_twice": 0
+    },
+    "conditional_update": {
+      "units": 100,
+      "promised": 100,
+      "promised_twice": 0
+    }
+  },
+  "e2": {
+    "without_guard": {
+      "statements": 20000,
+      "refused": 2293,
+      "unsafe_units": 225,
+      "became_usable": 225
+    },
+    "with_guard": {
+      "statements": 20000,
+      "refused": 18094,
+      "unsafe_units": 225,
+      "became_usable": 0
+    }
+  },
+  "e3": {
+    "appointments": {
+      "book": false,
+      "collect": true,
+      "test": true,
+      "see stock": true,
+      "order": true
+    },
+    "donation": {
+      "book": true,
+      "collect": false,
+      "test": true,
+      "see stock": true,
+      "order": true
+    },
+    "laboratory": {
+      "book": true,
+      "collect": true,
+      "test": false,
+      "see stock": true,
+      "order": true
+    },
+    "orders": {
+      "book": true,
+      "collect": true,
+      "test": true,
+      "see stock": true,
+      "order": false
+    },
+    "stock-1": {
+      "book": true,
+      "collect": true,
+      "test": true,
+      "see stock": true,
+      "order": true
+    },
+    "stock (both)": {
+      "book": true,
+      "collect": true,
+      "test": true,
+      "see stock": false,
+      "order": true
+    },
+    "clinical side": {
+      "book": true,
+      "collect": false,
+      "test": false,
+      "see stock": false,
+      "order": false
+    },
+    "after restart": {
+      "book": true,
+      "collect": true,
+      "test": true,
+      "see stock": true,
+      "order": true
+    },
+    "kill_during_look_back": {
+      "kills": 40,
+      "look_back_ms": 75,
+      "nothing_done": 37,
+      "completely_done": 3,
+      "half_done": 0
+    }
+  },
+  "e4": {
+    "with_guard": {
+      "search_ms": 0.14,
+      "write_ms": 0.72,
+      "commit_ms": 1.99,
+      "orders_per_s": 350.68
+    },
+    "without_guard": {
+      "search_ms": 0.11,
+      "write_ms": 0.26,
+      "commit_ms": 1.97,
+      "orders_per_s": 428.28
+    },
+    "batch_1": {
+      "orders_per_s": 286.8,
+      "lab_median_ms": 0.9,
+      "lab_worst_ms": 114.0
+    },
+    "batch_20": {
+      "orders_per_s": 529.3,
+      "lab_median_ms": 0.9,
+      "lab_worst_ms": 105.9
+    },
+    "batch_80": {
+      "orders_per_s": 856.1,
+      "lab_median_ms": 0.9,
+      "lab_worst_ms": 157.0
+    },
+    "batch_20_pause": {
+      "orders_per_s": 537.9,
+      "lab_median_ms": 1.8,
+      "lab_worst_ms": 79.5
+    }
+  },
+  "e5": {
+    "computed 1": 48,
+    "computed 2": 73,
+    "computed 4": 115,
+    "cached 1": 4623,
+    "cached 2": 6819,
+    "cached 4": 9057
+  }
+}
