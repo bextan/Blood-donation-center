@@ -1,0 +1,202 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Crossmatch: the project explained</title><style>
+:root{--k:#231a1c;--m:#6b5f61;--l:#ddd4d3;--fog:#f7f2f1;--r:#9b1528;--rl:#f6dfe1;--g:#e3ede0}
+@page{size:A4;margin:18mm 20mm 19mm;@bottom-right{content:counter(page);font:9pt "Segoe UI";color:#6b5f61}@bottom-left{content:"Crossmatch: blood donation centre";font:9pt "Segoe UI";color:#6b5f61}}
+@page cover{margin:0;@bottom-right{content:none}@bottom-left{content:none}}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font:10.2pt/1.5 "Segoe UI",sans-serif;color:var(--k)}
+h1,h2,h3{font-family:Bahnschrift,"Segoe UI";font-weight:600;line-height:1.18;break-after:avoid;text-wrap:balance}
+h1{font-size:20pt;margin:0 0 5mm}h1.ch{margin-top:13mm;padding:0 0 2mm 5mm;border-left:5pt solid var(--r);border-bottom:.6pt solid var(--l)}h1.brk{break-before:page;margin-top:0}
+h2{font-size:13pt;margin:6mm 0 2mm}h3{font-size:11pt;margin:4mm 0 1mm}p{margin:0 0 2.5mm;orphans:3;widows:3}ul,ol{margin:0 0 3mm;padding-left:5.5mm}li{margin-bottom:1mm}
+code{font:9.1pt Consolas,monospace}pre{font:8.5pt/1.42 Consolas,monospace;background:var(--fog);padding:3mm 4mm;margin:2mm 0 4mm;white-space:pre-wrap;break-inside:avoid}pre code{font:inherit}
+table{border-collapse:collapse;width:100%;margin:2mm 0 4mm;font-size:9.3pt;line-height:1.37}th,td{text-align:left;vertical-align:top;padding:1.5mm 2mm;border-bottom:.6pt solid var(--l)}thead th{border-bottom:1.2pt solid var(--k);font-weight:600}tr{break-inside:avoid}
+figure{margin:3mm 0 4.5mm;break-inside:avoid}figure svg,figure img{width:100%;display:block;overflow:visible}figure img{border:.6pt solid var(--l)}figcaption{font-size:8.8pt;color:var(--m);margin-top:1.6mm}
+.lead{font-size:12pt}.note{background:var(--rl);padding:3mm 4mm;margin:3mm 0 4mm;break-inside:avoid}.note p:last-child{margin:0}.small{font-size:8.8pt;color:var(--m)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:7mm}.two>div{break-inside:avoid}.kp{display:grid;grid-template-columns:repeat(4,1fr);margin:4mm 0;border:1.2pt solid var(--k)}.kp div{font-size:8.8pt;line-height:1.35;color:var(--m);padding:2.5mm 3mm}.kp div+div{border-left:1.2pt solid var(--k)}.kp b{display:block;font:600 18pt/1.15 Bahnschrift;color:var(--k)}
+.bn{break-inside:avoid;margin:0 0 5mm}.bn h3{font-size:12pt}.bn dl{display:grid;grid-template-columns:23mm 1fr;gap:.7mm 3mm;margin:1mm 0 2mm}dt{color:var(--m)}dd{margin:0}
+.score th,.score td{padding:1.2mm .8mm;text-align:center;font-size:8.6pt}.score tbody th{text-align:left;font-weight:400;white-space:nowrap}.s1{background:#f6dfe1}.s2{background:#faf0e6}.s3{background:#f7f5f2}.s4{background:#e3ede0}.s5{background:#c5dcbd}.score .us{border-left:1.5pt solid var(--r);border-right:1.5pt solid var(--r)}.score .sum>*{font-weight:600;border-top:1.2pt solid var(--k);border-bottom:1.2pt solid var(--k)}.other th{color:var(--m)}
+.faults td{text-align:center}.faults th{font-weight:600}.faults thead th:not(:first-child){text-align:center}.faults .ok{background:var(--g)}.faults .no{background:var(--rl);font-weight:600}
+td.r{text-align:center;font-weight:600;white-space:nowrap}.lo{background:var(--g)}.mid{background:#faf0e6}.hi{background:var(--rl)}
+.tocrow{display:flex;gap:2mm;align-items:baseline;margin-bottom:1.8mm}.tocrow i{flex:1;border-bottom:.7pt dotted var(--l)}.tocrow b{font-weight:400}
+.cover{page:cover;width:210mm;height:297mm;background:var(--r);break-after:page;padding:34mm 20mm;display:flex;flex-direction:column}.label{background:#fff;border-radius:3mm;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:86mm 78mm;flex:none}.label>div{padding:8mm;border:.8pt solid var(--k);margin:-.4pt;display:flex;flex-direction:column;justify-content:space-between}.label h1{font-size:30pt;margin:0}.big{font:700 120pt/.8 Bahnschrift;text-align:center;margin-top:6mm}.bar{height:20mm}.lab{font-size:9pt;color:var(--m);letter-spacing:.02em}
+</style></head><body>
+<div class="cover"><div class="label"><div><h1>Crossmatch</h1><div><svg class="bar" viewBox="0 0 200 40" preserveAspectRatio="none" width="100%" aria-hidden="true"><path fill="#231a1c" d="M0 0h4v40H0zM7 0h2v40H7zM13 0h6v40h-6zM22 0h2v40h-2zM27 0h3v40h-3zM35 0h7v40h-7zM45 0h2v40h-2zM50 0h4v40h-4zM59 0h2v40h-2zM64 0h6v40h-6zM73 0h3v40h-3zM80 0h2v40h-2zM85 0h5v40h-5zM94 0h2v40h-2zM99 0h7v40h-7zM109 0h3v40h-3zM115 0h2v40h-2zM121 0h6v40h-6zM130 0h2v40h-2zM135 0h4v40h-4zM143 0h2v40h-2zM148 0h7v40h-7zM158 0h2v40h-2zM164 0h5v40h-5zM172 0h3v40h-3zM179 0h2v40h-2zM184 0h6v40h-6zM193 0h2v40h-2zM197 0h3v40h-3z"/></svg><div class="lab">Advanced Software Architecture, 1 December 2026</div></div></div>
+<div><div class="big">5</div><div style="text-align:center;font:600 17pt Bahnschrift">services<br><span style="background:#231a1c;color:#fff;padding:0 3mm">1 rule for all of them</span></div></div>
+<div><div style="font-size:15pt;line-height:1.35">A blood donation centre as a service-based architecture</div><div style="font-size:11pt;line-height:1.5">The project explained: idea, pattern, decisions, pros and cons, bottlenecks and solutions</div></div>
+<div><div><div class="lab">Collected by</div><div style="font-size:15pt">Bexultan Yerzhanov</div></div><div><div class="lab">Status</div><div style="font:600 17pt Bahnschrift">Tested: 77 of 77</div><div class="lab" style="margin-top:2mm">Not for clinical use</div></div></div></div></div>
+
+<h1>Contents</h1>{{toc}}
+<div class="note" style="margin-top:8mm"><p>This document explains the whole project. <b>SRS.md</b> states what the system must do, <b>ADR.md</b> contains the eight architecture decisions in full, <b>Presentation.pdf</b> is the talk. The code, the tests and the measurements are in the same folder.</p></div>
+
+<h1 class="ch brk">1. The project on one page</h1>
+<p class="lead">People give blood, a laboratory tests it, hospitals need it. Crossmatch connects the three, and makes sure that no unit leaves quarantine before everything about it is known.</p>
+<p>Five services share the work. Four of them share one database, and this is the point of the project: the usual weakness of a service-based architecture, the shared database, becomes its strongest part. The safety rule is written <b>into the database</b>, so it binds every service, also a faulty one, and one that will be written next year.</p>
+<table><thead><tr><th style="width:37mm">Question</th><th>Short answer</th></tr></thead><tbody>
+<tr><td>Does it exist in reality?</td><td>Yes. About 120.4 million blood donations are collected worldwide each year (WHO). Ten reporting countries cannot test all donated blood for the four mandatory infections.</td></tr>
+<tr><td>Which pattern?</td><td>Service-based: five domain services, two databases, three user interfaces.</td></tr>
+<tr><td>Why this pattern?</td><td>A positive test must change donor, store, orders and issued units at once, and one rule must bind all parts. Both need a shared database. The parts must still fail and change separately.</td></tr>
+<tr><td>What is its price?</td><td>All clinical services write to one database, one at a time. The rules in the database cost 18 % of the order throughput.</td></tr>
+<tr><td>What did measuring show?</td><td>An optimisation planned in advance was worth nothing. The real cost was elsewhere, and cheaper to fix.</td></tr>
+<tr><td>What is built?</td><td>About 920 lines of Python, 26 of 30 requirements, 77 tests, five experiments. Nothing to install.</td></tr></tbody></table>
+<div class="kp"><div><b>0 of 225</b>unsafe units usable after 20,000 careless statements</div><div><b>0 of 40</b>recalls half done when the laboratory was killed</div><div><b>0 of 100</b>units promised twice to 30 hospitals at once</div><div><b>60 of 60</b>planted faults detected by the tests</div></div>
+<p class="small">All numbers were measured on one laptop (AMD Ryzen 5 3550H, 4 cores, Windows 11, Python 3.14). They show proportions; a real installation has to repeat them.</p>
+
+<h1 class="ch">2. The problem</h1>
+<ul><li><b>A mistake cannot be undone.</b> Blood that was released too early may already be in a patient. The WHO calls for mandatory screening of every donation for HIV, hepatitis B, hepatitis C and syphilis.</li>
+<li><b>Bad news arrives late.</b> A donor who was healthy last time can test positive today. Then everything this person ever gave has to be found at once: in quarantine, on the shelf, in an order, in a hospital.</li>
+<li><b>Blood expires.</b> Platelets last days, red cells weeks. What expires first has to leave first.</li>
+<li><b>Not all blood fits everybody.</b> Giving the wrong ABO group can be life-threatening. O negative red cells fit everybody, but only 14 % of British donors have this group, so they must not be used up for patients who could get something else.</li></ul>
+
+<h1 class="ch">3. The idea: the way of one unit</h1>
+<figure>{{fig:journey}}<figcaption>Red boxes are checks inside the database. They cannot be skipped by any program. Below: what a positive test causes.</figcaption></figure>
+<p>The demo (<code>python demo.py</code>) plays this story. Maria gives blood. A hospital has an emergency and needs O negative red cells. The only such unit is Maria's, and it is not tested yet, so the hospital gets nothing. Then somebody loses patience and releases the unit by hand, directly in the database. The answer is:</p>
+<pre><code>sqlite3.IntegrityError: guard: not all tests are confirmed negative</code></pre>
+<p>The laboratory enters the results. The same person cannot confirm them. A second person types the blood group again, first wrongly, then correctly. In that moment the three units of the donation become available, the waiting emergency gets its unit by itself, and the unit is dispatched. Later, Paul's test for hepatitis B is positive. His three units are discarded, and reception sees only: "please talk to our doctor".</p>
+<figure>{{img:staff.png|Staff page}}<figcaption>The staff page of the running program. Order 2 waits: no platelets compatible with AB negative are in stock.</figcaption></figure>
+<figure>{{img:hospital.png|Hospital portal}}<figcaption>The hospital portal. It shows stock and orders, and nothing about donors.</figcaption></figure>
+
+<h1 class="ch">4. What the system must be good at</h1>
+<table><thead><tr><th>Characteristic</th><th>Where it comes from</th><th>How it is checked</th></tr></thead><tbody>
+<tr><td><b>1. Safety</b></td><td>a mistake cannot be undone</td><td>unsafe units that become usable, whatever a service does: 0</td></tr>
+<tr><td><b>2. Data integrity</b></td><td>bad news changes many things at once</td><td>half-done recalls after a crash: 0</td></tr>
+<tr><td><b>3. Fault tolerance</b></td><td>different users, different hours</td><td>a stopped service takes away only its own function</td></tr>
+<tr><td>Privacy</td><td>donors and diagnoses</td><td>no donor data on the hospital side, no medical data on the public side</td></tr>
+<tr><td>Simplicity, cost</td><td>small IT team</td><td>no containers, no message broker</td></tr></tbody></table>
+<h2>How much load is there?</h2>
+<p>A regional centre with 200 donations a day serves 60 hospitals with 10 orders each. That is 600 orders a day, and even if all of them came within one minute, only 10 per second. The surprise is a page nobody thinks of: the stock view refreshes every 3 seconds. Sixty hospitals with three open pages each cause <b>60 requests per second, all day long</b>, hundreds of times more than all orders together.</p>
+
+<h1 class="ch">5. Choosing the pattern</h1>
+<h2>Step one: what cannot be negotiated</h2>
+<table><thead><tr><th>Pattern</th><th>Recall in one transaction</th><th>One place that binds everyone</th><th>Parts fail separately</th><th>Small team</th></tr></thead><tbody>
+<tr><td>Layered, pipeline, microkernel</td><td>yes</td><td>yes</td><td>no, one process</td><td>yes</td></tr>
+<tr><td><b>Service-based</b></td><td><b>yes</b></td><td><b>yes, the database</b></td><td><b>yes</b></td><td><b>yes</b></td></tr>
+<tr><td>Event-driven</td><td>no, step by step</td><td>no</td><td>yes</td><td>partly</td></tr>
+<tr><td>Space-based</td><td>no, written later</td><td>no</td><td>yes</td><td>no</td></tr>
+<tr><td>Microservices</td><td>no, a saga</td><td>no, a database each</td><td>yes</td><td>no</td></tr></tbody></table>
+<p>The second column is unusual and decisive. With one database per service there is no place where a rule can bind all services. Each would have to keep it voluntarily.</p>
+<h2>Step two: the ratings of the textbook</h2>
+{{scorecard}}
+<p class="small">Ratings from Richards and Ford 2020, figures 10-6, 11-3, 12-8, 13-9, 14-22, 15-15 and 17-13. The sum is unweighted and only an orientation. Safety and integrity are not rated in the book; they were decided in step one.</p>
+<div class="two"><div><h3>The strongest counter-argument</h3><p>A layered monolith has the transaction and the single place as well, and costs less. What it lacks is separation: a fault in the stock page would stop the laboratory, and the public booking page would run in the same process as test results.</p></div><div><h3>When this choice would be wrong</h3><ul><li>A small centre without public booking: layered.</li><li>Many independent centres that exchange units: event-driven between them, service-based inside each.</li><li>Thousands of orders per second: the single writer would not be enough.</li></ul></div></div>
+
+<h1 class="ch">6. The architecture</h1>
+<figure>{{fig:topology}}<figcaption>Five domain services (black), Stock with two instances, two databases, three gateways: nine processes. The public and the clinical side have no connection at all.</figcaption></figure>
+<h2>Five services</h2>
+<table><thead><tr><th>Service</th><th>Task</th><th>Used by</th><th>Changes when</th></tr></thead><tbody>
+<tr><td><b>Appointments</b></td><td>free times, bookings</td><td>donors, reception</td><td>the booking page changes</td></tr>
+<tr><td><b>Donation</b></td><td>who may donate, what was collected</td><td>reception</td><td>the rules for donors change</td></tr>
+<tr><td><b>Laboratory</b></td><td>results, release, look-back, recall</td><td>two people at the laboratory</td><td>a test is added</td></tr>
+<tr><td><b>Stock</b></td><td>levels, expiry, discarding, history</td><td>store, hospitals</td><td>storage is reorganised</td></tr>
+<tr><td><b>Orders</b></td><td>matching groups, reserving, dispatch</td><td>hospitals, store</td><td>allocation rules change</td></tr></tbody></table>
+<h2>The guard</h2>
+<p>Eleven triggers, about 50 lines in one file. This one is the heart:</p>
+<pre><code>CREATE TRIGGER guard_tests BEFORE UPDATE OF status ON unit
+WHEN NEW.status IN ('AVAILABLE','RESERVED','ISSUED') AND (
+  NEW.blood_group IS NULL
+  OR (SELECT count(DISTINCT test) FROM result WHERE donation_id=NEW.donation_id
+      AND outcome='NEGATIVE' AND confirmed_by IS NOT NULL AND confirmed_by&lt;&gt;entered_by) &lt; 4
+  OR EXISTS(SELECT 1 FROM result WHERE donation_id=NEW.donation_id AND outcome='POSITIVE'))
+BEGIN SELECT RAISE(ABORT, 'guard: not all tests are confirmed negative'); END;</code></pre>
+<p>The other ten close the detours: inserting a unit that is already released, replacing a row, moving a unit to another donation, extending its expiry, changing a group, rewriting or deleting a result, confirming one's own result.</p>
+<figure>{{fig:states}}<figcaption>The only changes of status that exist. The database refuses every other one; thick red arrows have additional conditions.</figcaption></figure>
+<h2>One table, one writer</h2>
+<figure>{{fig:partitions}}<figcaption>A test searches the code for write statements and compares them with this picture.</figcaption></figure>
+<p>Only 2 of 10 clinical tables are shared. Two rules make this possible:</p>
+<ul><li><b>What can be read is not stored twice.</b> "Deferred" is not a column of the donor, which Donation and Laboratory would both write. It is a row of the laboratory, which Donation reads.</li><li><b>What can be counted is not stored at all.</b> An order does not store how many units it has. It counts those still reserved for it. A discarded unit disappears from every order by itself, and nobody has to tell Orders.</li></ul>
+<h2>No calls between services, the page connects</h2>
+<p>Reception needs the booking and the donor, from two services with two databases. No service calls another one. The page calls both, one after the other. This is safe because the two steps need no common transaction: if the second fails, a booking is marked as arrived and nothing medical has happened.</p>
+<h2>A positive result</h2>
+<p>This function runs in one transaction together with the confirmation. It is the reason for choosing a shared database:</p>
+{{code:crossmatch/clinical/laboratory.py:def react_to_positive}}
+
+<h1 class="ch">7. The decisions</h1>
+<table><thead><tr><th style="width:10mm">ADR</th><th>Decision</th><th>Main reason</th><th>What it costs</th></tr></thead><tbody>
+<tr><td>1</td><td>Service-based style</td><td>one transaction, one place for the rule, separate parts</td><td>nine processes</td></tr>
+<tr><td>2</td><td>Five services, one writer per table</td><td>tables stay changeable</td><td>counting instead of storing</td></tr>
+<tr><td>3</td><td>Two databases, no calls, the page connects</td><td>public side cannot reach medical data</td><td>works only while no rule spans both</td></tr>
+<tr><td>4</td><td>Safety rules in the database</td><td>bind every service</td><td>18 % throughput, product-specific</td></tr>
+<tr><td>5</td><td>Search and reserve in one transaction, shared commits</td><td>the commit is the expensive part</td><td>a group is repeated after a failure</td></tr>
+<tr><td>6</td><td>Stock view kept for one second</td><td>60 views per second</td><td>up to one second old</td></tr>
+<tr><td>7</td><td>Pooled connections, short transactions</td><td>others do not wait</td><td>the look-back stays long</td></tr>
+<tr><td>8</td><td>No donors at hospitals, no diagnosis at reception</td><td>privacy</td><td>a recall is only a unit number</td></tr></tbody></table>
+<h2>A decision that was thrown away</h2>
+<p>The first draft of ADR-5 was clever. One writer at a time, so keep the lock short: search for units <i>without</i> a lock, reserve them under the lock, check again, and try once more if somebody was faster. It worked and all tests passed. Then it was measured: <b>220 orders per second, against 224 for the obvious way.</b> Where does the time go?</p>
+<figure>{{fig:chart_parts}}<figcaption>Experiment E4: one order of ten units, 20,000 units in stock.</figcaption></figure>
+<p>The search, the part that had been optimised, takes 5 % of the time. The disk takes 70 %. The clever draft was deleted, about 40 lines, and instead 20 waiting orders now share one commit: 538 orders per second instead of 287, with less code.</p>
+
+<h1 class="ch">8. Pros and cons of the pattern</h1>
+<h2>Advantages</h2>
+<table><thead><tr><th style="width:34mm">Advantage</th><th>In general</th><th>Seen in Crossmatch</th></tr></thead><tbody>
+<tr><td><b>Real transactions</b></td><td>Preserves ACID better than any other distributed style.</td><td>A recall changes donor, store, orders and issued units together. Killed 40 times at random moments: 37 times nothing had happened, 3 times everything, never half.</td></tr>
+<tr><td><b>One place for rules</b></td><td>A shared database can check what every service writes.</td><td>20,000 careless statements: 225 of 225 unsafe units usable without the guard, 0 with it.</td></tr>
+<tr><td><b>Faults stay local</b></td><td>Services are self-contained. Four stars.</td><td>Every service was stopped once: only its own function was missing (table below).</td></tr>
+<tr><td><b>SQL joins</b></td><td>Services may read each other's tables.</td><td>An order counts its units with a join instead of being informed about each change.</td></tr>
+<tr><td><b>Deployed separately</b></td><td>Smaller, less risky deployments. Four stars.</td><td>A new test changes Laboratory and the guard, not the booking page.</td></tr>
+<tr><td><b>Scales where needed</b></td><td>Only the busy service gets more instances.</td><td>Stock runs twice, everything else once.</td></tr>
+<tr><td><b>Affordable</b></td><td>Easier and cheaper than other distributed styles.</td><td>Plain processes, two database files.</td></tr></tbody></table>
+{{faults}}
+<p class="small">Experiment E3. Each row is a stopped part, each column one thing a user can do.</p>
+<h2>Disadvantages</h2>
+<table><thead><tr><th style="width:34mm">Disadvantage</th><th>In general</th><th>Seen in Crossmatch</th><th>Answer</th></tr></thead><tbody>
+<tr><td><b>One writer at a time</b></td><td>All services of a side write to the same place.</td><td>A laboratory entry waited up to 114 ms behind orders.</td><td>shared commits, pauses: 80 ms</td></tr>
+<tr><td><b>Rules in a database</b></td><td>Easy to overlook, tied to one product, harder to debug.</td><td>50 lines of SQLite; 18 % of the order throughput.</td><td>one file, tested like code, counted by F6</td></tr>
+<tr><td><b>Reading is coupling too</b></td><td>A changed column can break other services.</td><td>Donation reads <code>deferral</code>, which belongs to Laboratory.</td><td>one writer per table limits it</td></tr>
+<tr><td><b>Coarse grain</b></td><td>More is tested and deployed than was changed. Two stars for elasticity.</td><td>A new reason for discarding redeploys the stock view.</td><td>cut again if needed</td></tr>
+<tr><td><b>Distributed after all</b></td><td>Network, ports, partial failure.</td><td>Nine processes; gateways must cope with each missing one.</td><td>clear messages, skipping dead instances</td></tr>
+<tr><td><b>Long atomic work blocks</b></td><td>What must be complete cannot be cut into pieces.</td><td>A look-back over 1,200 units: 75 ms, nobody else writes.</td><td>accepted, it is rare</td></tr></tbody></table>
+<h2>What the guard cannot do</h2>
+<p>It would be wrong to call the system safe because of one mechanism. The guard cannot know whether a result is true: two invented names can confirm an invented result. Whoever may change the structure of the database can remove the guard. And it protects the data, not the bag: a wrong label on the shelf is invisible to it. Against the first, people need to sign in (planned). Against the second, services need accounts without that right, which a database server offers. Against the third, there is scanning and a check at the bedside, outside this project.</p>
+
+<h1 class="ch">9. Bottlenecks and possible solutions</h1>
+<div class="bn"><h3>Bottleneck 1: the stock page</h3><dl><dt>Cause</dt><dd>60 views per second, each counting 20,000 units in 24 combinations.</dd><dt>Measured</dt><dd>48 per second with one instance: not enough. Two: 73, four: 115.</dd><dt>Built</dt><dd>Each instance keeps its answer for one second. One request counts, the others use the result.</dd><dt>Effect</dt><dd>4,623 with one instance, 9,057 with four.</dd><dt>Further options</dt><dd>A copy of the database for reading; telling the pages about changes instead of letting them ask.</dd><dt>Limit</dt><dd>The answer may be a second old. Therefore Orders must never use it, and a test makes sure of that.</dd></dl><figure>{{fig:chart_levels}}<figcaption>Experiment E5: stock views per second.</figcaption></figure></div>
+<div class="bn"><h3>Bottleneck 2: the disk at every commit</h3><dl><dt>Cause</dt><dd>A promise to a hospital must survive a power cut, so every commit waits for the disk: 1.99 of 2.85 ms per order.</dd><dt>Built</dt><dd>Waiting orders are served in groups of 20 with one commit. Emergencies do not wait for a group.</dd><dt>Effect</dt><dd>538 instead of 287 orders per second. The laboratory's longest wait falls from 114 to 80 ms.</dd><dt>Not chosen</dt><dd>Groups of 80: 856 per second, but the laboratory waits up to 157 ms.</dd><dt>Further options</dt><dd>A faster disk with power-loss protection; a database server that groups commits of all services.</dd></dl><figure>{{fig:chart_batch}}<figcaption>Experiment E4: 240 waiting orders while the laboratory keeps writing.</figcaption></figure></div>
+<div class="bn"><h3>Bottleneck 3: one writer</h3><dl><dt>Cause</dt><dd>Four services write to one database, one at a time. More instances do not help.</dd><dt>Needed?</dt><dd>Not at 10 orders per second. It is important to know the limit, not to remove it.</dd><dt>Further options</dt><dd>A database server locks rows instead of the whole database; the guard moves with it. After that, one database per region.</dd></dl></div>
+<div class="bn"><h3>Bottleneck 4: the guard</h3><dl><dt>Cause</dt><dd>Each change of status asks for four results.</dd><dt>Measured</dt><dd>351 instead of 428 orders per second: 18 %. Writing ten units takes 0.72 instead of 0.26 ms.</dd><dt>Decision</dt><dd>Kept. 351 is 35 times the requirement, and the difference buys the most important property of the system.</dd></dl></div>
+<div class="bn"><h3>Bottleneck 5: the look-back</h3><dl><dt>Cause</dt><dd>It must be complete, so it cannot be cut into pieces as the expiry of units is.</dd><dt>Measured</dt><dd>75 ms for 400 donations with 1,200 units, far beyond any real donor.</dd><dt>Options</dt><dd>None needed. An index on the donor keeps it independent of the size of the stock.</dd></dl></div>
+<div class="bn"><h3>Bottleneck 6: two people</h3><dl><dt>Cause</dt><dd>Every donation needs a second person who types the group again. With 200 donations a day this is the true limit of the laboratory, and deliberately so.</dd><dt>Options</dt><dd>Import results from machines, so that people compare instead of typing. Not: one person.</dd></dl></div>
+<h2>The bottleneck that kills: two hospitals, one unit</h2>
+<p>Thirty hospitals want one of five units at the same moment, in 20 rounds. The usual way of programming it, look first and then write, promised units twice 529 times. With the guard switched on, the same careless code promised nothing twice: a unit that is already reserved cannot be reserved again. It did leave 12 of the 100 units unused, because the losers gave up. The real code tries the next unit.</p>
+<figure>{{fig:chart_race}}<figcaption>Experiment E1. The number in the first row differs from run to run; the zeros do not.</figcaption></figure>
+
+<h1 class="ch">10. Risks</h1>
+<p>Rated with the matrix from chapter 20: impact times likelihood, each from 1 to 3. The ratings are the author's judgement.</p>
+<table><thead><tr><th>Risk</th><th>Before</th><th>Countermeasure</th><th>After</th></tr></thead><tbody>
+<tr><td>Untested blood is issued</td><td class="r hi">3 x 2 = 6</td><td>guard, two people, group typed twice</td><td class="r mid">3 x 1 = 3</td></tr>
+<tr><td>A recall is incomplete</td><td class="r hi">3 x 2 = 6</td><td>one transaction (E3)</td><td class="r mid">3 x 1 = 3</td></tr>
+<tr><td>A unit is promised to two hospitals</td><td class="r hi">3 x 3 = 9</td><td>conditional update, guard (E1)</td><td class="r mid">3 x 1 = 3</td></tr>
+<tr><td>A new service ignores the rules</td><td class="r hi">3 x 2 = 6</td><td>guard (E2)</td><td class="r mid">3 x 1 = 3</td></tr>
+<tr><td>Break-in on the booking page reaches test results</td><td class="r hi">3 x 2 = 6</td><td>own database, no connection</td><td class="r mid">3 x 1 = 3</td></tr>
+<tr><td>The stock page is overloaded</td><td class="r mid">1 x 3 = 3</td><td>cache, two instances</td><td class="r lo">1 x 1 = 1</td></tr>
+<tr style="background:var(--rl)"><td><b>Somebody works under another name</b></td><td class="r hi">3 x 2 = 6</td><td>sign-in is planned (FR-27), not built</td><td class="r hi">3 x 2 = 6</td></tr></tbody></table>
+<p>The last risk stays high and is shown that way. It is also the one that would undermine the two-person rule.</p>
+
+<h1 class="ch">11. How we know that it holds</h1>
+<table><thead><tr><th style="width:10mm"></th><th>Automatic check</th><th style="width:20mm">Guards</th></tr></thead><tbody>
+<tr><td>F1</td><td>Services do not call or import each other</td><td>ADR-3</td></tr><tr><td>F2</td><td>The public service cannot reach medical data</td><td>ADR-3</td></tr><tr><td>F3</td><td>Every table has one writer</td><td>ADR-2</td></tr><tr><td>F4</td><td>Only two clinical tables are shared</td><td>ADR-2</td></tr><tr><td>F5</td><td>The status of a unit changes in one place</td><td>ADR-4</td></tr><tr><td>F6</td><td>The guard is complete and installed, and no service removes it</td><td>ADR-4</td></tr><tr><td>F7</td><td>The hospital side knows nothing about donors</td><td>ADR-8</td></tr><tr><td>F8</td><td>Reserving units never uses the cache</td><td>ADR-6</td></tr><tr><td>F9</td><td>There are five services</td><td>ADR-1</td></tr><tr><td>F10, F11</td><td>Every ADR is complete; every built requirement has a test</td><td>documents</td></tr></tbody></table>
+<h2>Testing the tests</h2>
+<p>77 tests pass. To find out what that means, 60 faults were planted, one at a time: each rule of the guard was weakened, compatibility was reversed, urgency ignored, the look-back shortened. On the first run 57 were detected. The three others showed weak tests, among them a real race: an order that is cancelled just before it is filled. The tests were improved, and now all 60 are detected. The check can be repeated with <code>python tests/planted_faults.py</code>.</p>
+<p>Two measurements were thrown away as well. One seemed to show that shared commits triple the speed, but the slow variant contained a pause that did not belong there. Another killed the laboratory 40 times during a recall and found no damage, because every kill had come before the recall began. Both were corrected before any number was used.</p>
+<div class="two"><div><h3>Built</h3><ul><li>five services, three gateways, three web pages</li><li>the guard, 26 of 30 requirements, 77 tests</li><li>five experiments, repeatable with <code>bench.py</code></li></ul></div><div><h3>Specified only</h3><ul><li>sign-in for staff and hospitals</li><li>active notification about recalls</li><li>a doctor resolving doubtful results</li><li>temperature records</li></ul></div></div>
+<div class="note"><p><b>Not for clinical use.</b> Medical rules are simplified. The four tests follow the WHO, the 56 days follow 21 CFR 630.15. The shelf lives, the ages and the O negative reserve are usual values that were not checked against a regulation.</p></div>
+
+<h1 class="ch">12. Questions a reviewer may ask</h1>
+<h3>Are business rules in the database not bad practice?</h3><p>Usually yes, because they are hidden and hard to move. Here there is one rule that must hold even for programs that do not know it. Only the database can do that. Everything else, such as compatibility, urgency or the reserve, is ordinary code in the services.</p>
+<h3>Then why does the laboratory check the same rule again?</h3><p>To give a helpful answer. The guard can only say no; the service can say "the two blood groups differ, please type again".</p>
+<h3>How is this different from microservices?</h3><p>Four services share one database on purpose. With one each, a recall would be a chain of messages, and between two of them a unit could leave the house. And there would be no place for the guard.</p>
+<h3>How many quanta are there?</h3><p>Two. The four clinical services share a database and are one quantum, although they are deployed separately. Appointments with its own database is the second.</p>
+<h3>Why no process that copies between the two databases?</h3><p>Because nothing has to be copied. The page at reception uses both. This would change if a rule needed both sides, for example "no booking within 56 days".</p>
+<h3>What happens if the cache shows a unit that is gone?</h3><p>The hospital orders it, and Orders looks into the database and finds the next one or lets the order wait. The cache is for looking, never for deciding.</p>
+<h3>Why SQLite?</h3><p>Nothing to install, and its single writer makes the limit of the style easy to see. A real centre would use a database server with separate accounts. The guard would be translated, about 50 lines.</p>
+
+<h1 class="ch">13. Conclusion</h1>
+<ol><li><b>A weakness can be the reason to choose a pattern.</b> The shared database couples services and limits writing. It is also the only place where a rule can bind all of them.</li>
+<li><b>Store less.</b> Only 2 of 10 clinical tables are shared, because what can be read or counted is not stored twice.</li>
+<li><b>Measure before you optimise.</b> The clever solution improved 5 % of the time. The plain one, aimed at the other 70 %, was shorter and nearly twice as fast.</li></ol>
+<h2>Running the project</h2>
+<pre><code>cd blood-donation-centre
+python demo.py                          # donors :7080, staff :7090, hospitals :7095
+python -m unittest discover -s tests    # 77 tests, about 10 seconds
+python bench.py                         # five experiments, about 3 minutes
+python tests/planted_faults.py          # 60 planted faults, about 5 minutes</code></pre>
+<h2>Sources</h2>
+<ul class="small"><li>M. Richards, N. Ford: <i>Fundamentals of Software Architecture</i>. O'Reilly, 2020. Chapters 4, 5, 7, 10 to 20, in particular chapter 13.</li><li>M. Richards: <i>Software Architecture Patterns</i>. O'Reilly, 2015.</li><li>World Health Organization: Blood safety and availability, fact sheet, 12 June 2026 (read for this project).</li><li>NHS Blood and Transplant: Blood types, blood.co.uk, donor shares of February 2026 (read for this project).</li><li>21 CFR 630.15, donation frequency. The 8 weeks are quoted from search results; the text itself was not opened.</li></ul>
+</body></html>
